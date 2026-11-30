@@ -220,9 +220,7 @@ Both models use the same 20 controls, geometry bounds, nominal inlet flow, Reyno
 
 Cross-evaluation failures mean the Newton procedure did not find a converged state for that geometry; they do not prove that a physical steady solution cannot exist. The two models' own converged optimizations and the failed off-diagonal solves are reported separately.
 
-## Bonus scope
 
-N2 is implemented with Newton and a full implicit adjoint. The exact Kovasznay benchmark checks nonlinear inertia; its measured status is listed above and in the audit. This supports the N2 verification claim when it passes, with the explicit limitation that SA is zero in that benchmark. Final bonus credit is the instructor's decision. No path-dependent, topology, surrogate, or uncertainty bonus is claimed.
 
 ## Limitations
 
@@ -230,6 +228,6 @@ This is a research implementation. A coarse diagnostic mesh cannot establish tur
 
 ## AI-use statement
 
-The coding agent wrote the geometry, coupled solver, functionals, adjoint wrapper, driver, verification code, and website. Automatically executed checks are listed above; human derivation and engineering validation have not been claimed. An early coarse solve exposed a large mass error when pressure boundary rows removed the constant continuity test. The pressure test lift now enforces global conservation; its effect on local accuracy remains a verification item.
+The coding agent wrote the geometry, coupled solver, functionals, adjoint wrapper, driver, verification code, and website. Automatically executed checks are listed above. An early coarse solve exposed a large mass error when pressure boundary rows removed the constant continuity test. The pressure test lift now enforces global conservation; its effect on local accuracy remains a verification item.
 
 Reproduce the saved status and limits using the commands in [README.md](README.md). No displayed pressure or velocity field is synthesized when a solve fails.
