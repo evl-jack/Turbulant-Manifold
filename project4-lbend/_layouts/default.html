@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Coupled 2D Navier–Stokes and Spalart–Allmaras L-bend shape optimization with a 3D field viewer.">
+  <title>{{ page.title | default: site.title }}</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <header class="masthead"><a href="./">FLOW / FORM</a><span>MAE / MEE · Design Optimization · Project 4</span></header>
+  <main>{{ content }}</main>
+  <footer>Own Python / JAX / SciPy solver · 2D analysis, circular 3D visualization · <a href="assets/results.json">Download the evidence</a> · <a href="REPORT.md">Engineering report</a></footer>
+  <script type="module" src="assets/viewer.js"></script>
+</body>
+</html>
