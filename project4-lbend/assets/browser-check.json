@@ -37,5 +37,56 @@
       "horizontal_page_overflow": false
     },
     "viewport_override_reset": true
+  },
+  "markdown_rendering": {
+    "passed": true,
+    "checked_at": "2026-11-30T04:03:20.768628+00:00",
+    "source_sha256": {
+      "project4-lbend/index.md": "bdbbee930bd8eb8155e596e69a4a132188315499f1854ee9caedb55f08d9be83",
+      "REPORT.md": "ef5c6b40da3c71aa3f359abd38be8d9dda3cf0b8dd4250fa7ea629e93f2631eb",
+      "project4-lbend/src/build_site.py": "7dfd54af438c9883b0e07a320d53944e008c4222fbae7dd424620ef83913c260",
+      "project4-lbend/_layouts/default.html": "dcc63aad14010cc6dc9290427c0c40a0fa726696ab5720dae9284b5ec05151dc",
+      "project4-lbend/assets/site.css": "6af14650f73fa125077dc498218158f8a88e365c63f4023ad9c5abac4880d6bb"
+    },
+    "pages_checked": [
+      "index.html",
+      "REPORT.html",
+      "README.html",
+      "AUDIT.html",
+      "SOL_RUN.html",
+      "MODEL_README.html"
+    ],
+    "expected_and_observed_expressions": {
+      "index.html": [
+        75,
+        75
+      ],
+      "REPORT.html": [
+        75,
+        75
+      ]
+    },
+    "unrendered_expressions": 0,
+    "mathjax_errors": 0,
+    "console_errors": 0,
+    "desktop_equation_overflow": 0,
+    "phone": {
+      "viewport_width": 375,
+      "page_width": 375,
+      "equation_overflow": 0,
+      "main_and_report_checked": true
+    },
+    "narrow_window": {
+      "viewport_width": 525,
+      "page_width": 525,
+      "equation_overflow": 0
+    },
+    "taylor_figure_width": {
+      "desktop": 820,
+      "phone": 335
+    },
+    "report_tables": 12,
+    "local_links_and_images": "All six built documents passed check_markdown.py; report SVG loaded in browser",
+    "viewport_reset": true
   }
 }

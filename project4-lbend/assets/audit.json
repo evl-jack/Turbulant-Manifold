@@ -1,6 +1,6 @@
 {
   "specification": "https://designinformaticslab.github.io/DesignOptimization2025/project4.html",
-  "audited_at": "2026-11-30T03:35:26.431831+00:00",
+  "audited_at": "2026-11-30T04:03:21.728637+00:00",
   "checks": [
     {
       "group": "custom",
@@ -176,6 +176,13 @@
       "status": "PASS",
       "evidence": "project4-lbend/assets/browser-check.json",
       "note": "Requires observed browser results, not source inspection"
+    },
+    {
+      "group": "browser",
+      "item": "Rendered Markdown math and standalone documents",
+      "status": "PASS",
+      "evidence": "project4-lbend/assets/browser-check.json:markdown_rendering; project4-lbend/src/check_markdown.py",
+      "note": "Expected/observed MathJax counts, phone equation layout, figures and local links"
     }
   ],
   "categories": [

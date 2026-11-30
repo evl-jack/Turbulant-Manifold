@@ -40,6 +40,12 @@ Open <http://127.0.0.1:8000>. WebGL and access to the pinned Three.js 0.160.0
 and MathJax 3.2.2 CDNs are required. Opening the HTML through `file://` cannot
 fetch its JSON reliably.
 
+The build also renders the engineering report, audit, reproduction notes,
+Sol record and model README as HTML pages with working document navigation.
+It preserves both Markdown math dialects before parsing, checks local links
+and figures, and keeps the `.md` sources available for download. Browser QA
+checks actual MathJax output in addition to these build-time checks.
+
 ## Sol execution
 
 The executed numerical study uses the small 12 × 4 bend mesh to finish in

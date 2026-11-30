@@ -19,6 +19,7 @@ def main():
     run("write_report.py", "--output", root.parent/"REPORT.md")
     run("audit.py")
     run("build_site.py")
+    run("check_markdown.py")
 
 
 if __name__ == "__main__":

@@ -49,17 +49,28 @@ The inlet pair differs by $$(0.15D,0)$$, and the final pair by $$(0,-0.15D)$$. T
 Let $$t=p+\tfrac12\vert\mathbf u\vert^2$$, where $$p=P/\rho$$. With the inlet normal pointing **into** the domain and the outlet normal pointing **out**, the objective is
 
 $$
-f=\frac{\int_{\Gamma_{in}}t(\mathbf u\cdot\mathbf n_{in})\,ds-\int_{\Gamma_{out}}t(\mathbf u\cdot\mathbf n_{out})\,ds}{Q_{in}},\qquad Q_{in}=\int_{\Gamma_{in}}\mathbf u\cdot\mathbf n_{in}\,ds.
+\begin{aligned}
+E_{\gamma}&=\int_{\Gamma_{\gamma}}t(\mathbf u\cdot\mathbf n_{\gamma})\,ds,\quad\gamma\in\{in,out\},\\
+Q_{in}&=\int_{\Gamma_{in}}\mathbf u\cdot\mathbf n_{in}\,ds,\\
+f&=\frac{E_{in}-E_{out}}{Q_{in}}.
+\end{aligned}
 $$
 
 The outlet mean speed is $$U_{out}=Q_{out}/L_{patch}$$. The two PDE constraints are
 
 $$
-g_1=\frac{\sqrt{L_{patch}^{-1}\int_{\Gamma_{out}}(\mathbf u\cdot\mathbf n_{out}-U_{out})^2\,ds}}{\lvert U_{out}\rvert}-\epsilon_{unif}\le0,
+\begin{aligned}
+\sigma_{out}&=\sqrt{\frac1{L_{patch}}\int_{\Gamma_{out}}(\mathbf u\cdot\mathbf n_{out}-U_{out})^2\,ds},\\
+g_1&=\frac{\sigma_{out}}{\lvert U_{out}\rvert}-\epsilon_{unif}\le0.
+\end{aligned}
 $$
 
 $$
-\tau_w=(\nu+\nu_t)\vert\partial_n u_t\vert,\quad \mathrm{KS}_{\rho}(\tau)=\frac1\rho\log\sum_k e^{\rho\tau_k},\quad g_2=\frac{\mathrm{KS}_{50}(\tau_w)}{\tau_{max}}-1\le0.
+\begin{aligned}
+\tau_w&=(\nu+\nu_t)\vert\partial_n u_t\vert,\\
+\mathrm{KS}_{\rho}(\tau)&=\frac1\rho\log\sum_k e^{\rho\tau_k},\\
+g_2&=\frac{\mathrm{KS}_{50}(\tau_w)}{\tau_{max}}-1\le0.
+\end{aligned}
 $$
 
 The unnormalized KS bounds the discrete maximum from above, with a mesh-dependent offset of at most $$\log(N_w)/50$$. Here $$\rho$$ has reciprocal kinematic-shear units. The Stokes uniformity limit is $$1.02$$ times its measured initial value; the RANS limit is $$0.33$$. The shear limit is $$\tau_{max}=0.2$$. These are exploratory design requirements, not experimentally established allowables. Mode-specific values are loaded from the results file. Because the two physics models have different uniformity limits, their design difference reflects both physics and requirements; it is not a controlled isolation of inertia alone.
@@ -69,11 +80,21 @@ The unnormalized KS bounds the discrete maximum from above, with a mesh-dependen
 The state is $$w=(u,v,p,\tilde\nu)$$. The steady incompressible equations and the nonnegative branch of the SA-neg closure are
 
 $$
-\nabla\cdot\mathbf u=0,\qquad \mathbf u\cdot\nabla\mathbf u+\nabla p-\nabla\cdot[(\nu+\nu_t)(\nabla\mathbf u+\nabla\mathbf u^T)]=0,
+\begin{aligned}
+\nabla\cdot\mathbf u&=0,\\
+\mathbf S&=\nabla\mathbf u+\nabla\mathbf u^T,\\
+\mathbf u\cdot\nabla\mathbf u+\nabla p&=\nabla\cdot[(\nu+\nu_t)\mathbf S].
+\end{aligned}
 $$
 
 $$
-\mathbf u\cdot\nabla\tilde\nu= c_{b1}(1-f_{t2})\tilde S\tilde\nu+\frac1\sigma\{\nabla\cdot[(\nu+\tilde\nu)\nabla\tilde\nu]+c_{b2}\vert\nabla\tilde\nu\vert^2\}-[c_{w1}f_w-c_{b1}f_{t2}/\kappa^2](\tilde\nu/d_{wall})^2.
+\begin{aligned}
+\mathbf u\cdot\nabla\tilde\nu
+&=c_{b1}(1-f_{t2})\tilde S\tilde\nu\\
+&\quad+\frac1\sigma\nabla\cdot[(\nu+\tilde\nu)\nabla\tilde\nu]\\
+&\quad+\frac{c_{b2}}\sigma\vert\nabla\tilde\nu\vert^2\\
+&\quad-[c_{w1}f_w-c_{b1}f_{t2}/\kappa^2](\tilde\nu/d_{wall})^2.
+\end{aligned}
 $$
 
 The coefficients and negative-state extension follow the [Spalart–Allmaras model reference](https://tmbwg.github.io/turbmodels/spalart.html). The $$\tilde S$$ safeguard uses the reference's continuous correction with $$c_2=0.7,c_3=0.9$$. Negative Newton states use the SA-neg source and diffusion, and zero eddy viscosity; all these terms are differentiated. The final negative-state minimum is logged. Momentum diffusion uses the full symmetric Boussinesq stress.
@@ -89,7 +110,10 @@ Wall distance is a regularized inverse-power smooth minimum of distances to both
 The ladder distinguishes exact physical benchmarks from internal consistency checks. For a zero exact answer, the error column uses the named test's absolute or normalized discrepancy, rather than division by zero. The straight-channel pressure benchmark prescribes the exact parabolic velocity at **both** ports and fixes one pressure gauge. This matches plane Poiseuille flow under the full symmetric stress: a zero tangential-traction outlet would not match that exact solution. No analytical interior forcing is inserted.
 
 $$
-u(y)=6U_m(y/D)(1-y/D),\quad v=0,\quad \Delta p_{exact}=12\nu L U_m/D^2,\quad L=4D.
+\begin{aligned}
+u(y)&=6U_m(y/D)(1-y/D),\quad v=0,\\
+\Delta p_{exact}&=12\nu L U_m/D^2,\quad L=4D.
+\end{aligned}
 $$
 
 <div id="verification-summary" class="notice">Verification not yet loaded.</div>
@@ -100,7 +124,12 @@ $$
 The independent nonlinear benchmark uses the [exact Kovasznay flow](https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/laminar-flow-behind-a-twodimensional-grid/03BC4D2F30B9593E721076C87F5CDFCD) at $$Re=40$$, with its analytical velocity on every boundary and one pressure gauge:
 
 $$
-\lambda=\tfrac12 Re-\sqrt{\tfrac14 Re^2+4\pi^2},\quad u=1-e^{\lambda x}\cos(2\pi y),\quad v=\frac{\lambda}{2\pi}e^{\lambda x}\sin(2\pi y),\quad p=\tfrac12(1-e^{2\lambda x}).
+\begin{aligned}
+\lambda&=\tfrac12 Re-\sqrt{\tfrac14 Re^2+4\pi^2},\\
+u&=1-e^{\lambda x}\cos(2\pi y),\\
+v&=\frac{\lambda}{2\pi}e^{\lambda x}\sin(2\pi y),\\
+p&=\tfrac12(1-e^{2\lambda x}).
+\end{aligned}
 $$
 
 It tests convective inertia, nonlinear Newton convergence and mesh refinement in the laminar $$\tilde\nu=0$$ limit. It does not physically validate the nonzero-SA turbulent closure; the separate coupled Jacobian, distance-action and full-gradient checks address that code's discrete consistency.
@@ -110,7 +139,11 @@ It tests convective inertia, nonlinear Newton convergence and mesh refinement in
 The residual is $$R(w,m)=0$$, where $$m=(\text{nodes},d_{wall})$$. For each of the three responses $$J$$, solve
 
 $$
-R_w^T\lambda=J_w^T,\qquad \frac{dJ}{dx}=J_x-\lambda^T\left(R_{nodes}\frac{d\,nodes}{dx}+R_{d_{wall}}\frac{d\,d_{wall}}{dx}\right).
+\begin{aligned}
+R_w^T\lambda&=J_w^T,\\
+\frac{dJ}{dx}&=J_x-\lambda^T R_{nodes}\frac{d\,nodes}{dx}\\
+&\quad-\lambda^T R_{d_{wall}}\frac{d\,d_{wall}}{dx}.
+\end{aligned}
 $$
 
 The custom VJP wraps the converged Newton solve and calls a sparse transpose solve. Its Jacobian includes the coupled SA state, eddy viscosity, stabilization parameters, and distance-dependent destruction. No turbulence field is frozen. The negative sign in the gradient is essential: using both a negative adjoint right-hand side and a negative residual pullback would reverse the implicit contribution. See [JAX custom VJP](https://docs.jax.dev/en/latest/_autosummary/jax.custom_vjp.html).
@@ -120,8 +153,10 @@ The custom VJP wraps the converged Newton solve and calls a sparse transpose sol
 These are partial state derivatives at **fixed geometry**. Let $$q=\mathbf u\cdot\mathbf n$$, $$t=p+\tfrac12\mathbf u\cdot\mathbf u$$, and $$Q=Q_{in}$$. The inlet normal is inward; the outlet normal is outward. Since $$\delta t=\delta p+\mathbf u\cdot\delta\mathbf u$$ and $$\delta q=\mathbf n\cdot\delta\mathbf u$$, the quotient rule gives
 
 $$
-\delta f=\frac1Q\int_{in}\left[q\,\delta p+\{q\mathbf u+(t-f)\mathbf n_{in}\}\cdot\delta\mathbf u\right]ds
--\frac1Q\int_{out}\left[q\,\delta p+\{q\mathbf u+t\mathbf n_{out}\}\cdot\delta\mathbf u\right]ds.
+\begin{aligned}
+\delta f&=\frac1Q\int_{in}\left[q\,\delta p+\{q\mathbf u+(t-f)\mathbf n_{in}\}\cdot\delta\mathbf u\right]ds\\
+&\quad-\frac1Q\int_{out}\left[q\,\delta p+\{q\mathbf u+t\mathbf n_{out}\}\cdot\delta\mathbf u\right]ds.
+\end{aligned}
 $$
 
 Thus the boundary velocity RHS density is $$[q\mathbf u+(t-f)\mathbf n]/Q$$ at the inlet and $$-[q\mathbf u+t\mathbf n]/Q$$ at the outlet. The pressure RHS density is respectively $$q/Q$$ and $$-q/Q$$; the direct SA-state derivative is zero. Multiply each density by edge shape functions and quadrature weights to assemble the nodal RHS. Prescribed-velocity rows are handled by the same constrained residual as the forward solve.
@@ -129,8 +164,10 @@ Thus the boundary velocity RHS density is $$[q\mathbf u+(t-f)\mathbf n]/Q$$ at t
 For outlet uniformity, define $$\ell=L_{patch}$$, $$U=\ell^{-1}\int q\,ds$$, $$A=\ell^{-1}\int(q-U)^2ds$$, $$\sigma=\sqrt{A+\eta}$$, and $$H=\sqrt{U^2+\eta}$$ with the code's tiny regularizer $$\eta=10^{-28}$$. Because $$\int(q-U)ds=0$$,
 
 $$
-\delta A=\frac2\ell\int(q-U)\delta q\,ds,\quad
-\delta g_1=\int_{out}\left[\frac{q-U}{\ell\sigma H}-\frac{\sigma U}{\ell H^3}\right]\mathbf n_{out}\cdot\delta\mathbf u\,ds.
+\begin{aligned}
+\delta A&=\frac2\ell\int(q-U)\delta q\,ds,\\
+\delta g_1&=\int_{out}\left[\frac{q-U}{\ell\sigma H}-\frac{\sigma U}{\ell H^3}\right]\mathbf n_{out}\cdot\delta\mathbf u\,ds.
+\end{aligned}
 $$
 
 The pressure and direct SA entries of this RHS are zero. For positive $$U$$ and negligible regularization, the density reduces to $$(q-U)/(\ell\sigma U)-\sigma/(\ell U^2)$$. The second term must be retained: the mean outlet flow is state-dependent. Subtracting a fixed design limit does not change the RHS; a normalized constraint would additionally divide it by that limit.
@@ -138,8 +175,12 @@ The pressure and direct SA entries of this RHS are zero. For positive $$U$$ and 
 For wall sample $$k$$, write $$a_k=\mathbf t_k^T\nabla\mathbf u\,\mathbf n_k=B_k w_u$$, $$h_k=\sqrt{a_k^2+\eta}$$, and $$s_k=N_k w_{SA}$$. Then $$\tau_k=[\nu+\nu_t(s_k)]h_k$$. Stable log-sum-exp gives
 
 $$
-\omega_k=\frac{e^{\rho(\tau_k-\tau_*)}}{\sum_j e^{\rho(\tau_j-\tau_*)}},\qquad
-\delta g_2=\frac1{\tau_{max}}\sum_k\omega_k\left[(\nu+\nu_t)\frac{a_k}{h_k}B_k\delta w_u+h_k\nu_t'(s_k)N_k\delta w_{SA}\right].
+\begin{aligned}
+\omega_k&=\frac{e^{\rho(\tau_k-\tau_*)}}{\sum_j e^{\rho(\tau_j-\tau_*)}},\\
+\delta\tau_k&=(\nu+\nu_t)\frac{a_k}{h_k}B_k\delta w_u\\
+&\quad+h_k\nu_t'(s_k)N_k\delta w_{SA},\\
+\delta g_2&=\frac1{\tau_{max}}\sum_k\omega_k\,\delta\tau_k.
+\end{aligned}
 $$
 
 Here $$\tau_*$$ is any common shift, such as the maximum. With $$\chi=s/\nu$$ and $$c=c_{v1}^3$$, for $$s>0$$,

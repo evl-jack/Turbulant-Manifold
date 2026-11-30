@@ -27,7 +27,9 @@ jobs:
           python project4-lbend/src/validate_results.py
           python project4-lbend/src/write_report.py --output REPORT.md --check
       - name: Build static report and viewer
-        run: python project4-lbend/src/build_site.py
+        run: |
+          python project4-lbend/src/build_site.py
+          python project4-lbend/src/check_markdown.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload website

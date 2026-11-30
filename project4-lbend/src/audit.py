@@ -26,6 +26,12 @@ def main():
                        and browser.get("viewer_sha256") == hashlib.sha256((ROOT/"assets/viewer.js").read_bytes()).hexdigest())
     if not browser_current:
         browser["passed"] = False
+    math_check = browser.get("markdown_rendering", {})
+    if math_check:
+        text_hash = lambda path: hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+        math_current = all(text_hash(ROOT.parent / name) == digest
+                           for name, digest in math_check.get("source_sha256", {}).items())
+        browser["passed"] = bool(browser.get("passed") and math_check.get("passed") and math_current)
     runs, v = data.get("runs", {}), data.get("verification", {})
     rows = []
     def check(group, item, passed, evidence, note=""):
@@ -51,6 +57,8 @@ def main():
         check("report", title, "## "+title in page, "index.md:"+title)
     check("report", "Summary and 3D comparison at top", 'id="headline-results"' in page and 'class="viewer"' in page, "index.md:opening summary and viewer")
     check("browser", "Local HTTP / WebGL / controls / phone layout", bool(browser.get("passed")), "assets/browser-check.json", "Requires observed browser results, not source inspection")
+    check("browser", "Rendered Markdown math and standalone documents", bool(math_check.get("passed")) and bool(browser.get("passed")),
+          "assets/browser-check.json:markdown_rendering; src/check_markdown.py", "Expected/observed MathJax counts, phone equation layout, figures and local links")
     timing_ok = all(v.get("timings", {}).get(mode, {}).get("fd_forward_solves") == 40 for mode in ("stokes", "rans"))
     gradient_ok = timing_ok and all(max(v["timings"][mode]["full_gradient_relative_errors"]) < .005 for mode in ("stokes", "rans"))
     kkt_ok = all(r.get("status") == "converged" and r.get("kkt") and r["kkt"]["primal_violation"] <= 1e-5

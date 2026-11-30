@@ -45,3 +45,4 @@ Checklist evidence, not an awarded grade. No Canvas submission, instructor appro
 | report | AI-use statement | PASS | project4-lbend/index.md:AI-use statement |
 | report | Summary and 3D comparison at top | PASS | project4-lbend/index.md:opening summary and viewer |
 | browser | Local HTTP / WebGL / controls / phone layout | PASS | project4-lbend/assets/browser-check.json |
+| browser | Rendered Markdown math and standalone documents | PASS | project4-lbend/assets/browser-check.json:markdown_rendering; project4-lbend/src/check_markdown.py |
