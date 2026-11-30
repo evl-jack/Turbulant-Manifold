@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "checked_at": "2026-11-30T03:31:42.672589+00:00",
+  "url": "http://127.0.0.1:8000/",
+  "results_sha256": "ec643d05f2b3a49874540b063d15ad511b9bb65c38832963e448411970b86bdf",
+  "viewer_sha256": "71b98356b2c54b928642ed9506e10ffc346df54f1c4f9324f5dc01fb857002a9",
+  "observations": {
+    "webgl_canvases": 2,
+    "mathjax_containers": 75,
+    "math_errors": 0,
+    "console_errors": 0,
+    "verification_rows": 13,
+    "mode_field_reference_controls": "Observed Stokes/RANS, velocity/total pressure, and sharp/rounded changes",
+    "history_scrubber": "Home then ArrowRight selected iteration 1",
+    "animation": "Play advanced iteration 1 to 11 and Pause was observed",
+    "linked_cameras": "Dragging left canvas rotated both pipes to the same viewing direction",
+    "raycaster_tooltip": "Click showed s/D 2.0200, D(s)/D 1.0000, p 0.81346, velocity 1.2716, total pressure 1.6278",
+    "gradient_plot_selector": "Selected KS wall shear; measured log-error plot and dashed second-order reference displayed",
+    "signed_field_legend": "Blue-neutral-brown with neutral zero; Cividis for velocity",
+    "mobile": {
+      "requested_viewport": [
+        390,
+        844
+      ],
+      "actual_client_width": 375,
+      "document_scroll_width": 375,
+      "canvas_sizes": [
+        [
+          333,
+          330
+        ],
+        [
+          333,
+          330
+        ]
+      ],
+      "horizontal_page_overflow": false
+    },
+    "viewport_override_reset": true
+  }
+}

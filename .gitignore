@@ -6,3 +6,5 @@ __pycache__/
 _site/
 .DS_Store
 Thumbs.db
+build-dependencies/
+.site-deps/

@@ -23,7 +23,9 @@ jobs:
       - name: Install website dependency
         run: python -m pip install -r project4-lbend/requirements-build.txt
       - name: Check report against saved results
-        run: python project4-lbend/src/write_report.py --output REPORT.md --check
+        run: |
+          python project4-lbend/src/validate_results.py
+          python project4-lbend/src/write_report.py --output REPORT.md --check
       - name: Build static report and viewer
         run: python project4-lbend/src/build_site.py
       - name: Configure Pages

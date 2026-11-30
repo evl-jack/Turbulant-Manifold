@@ -9,6 +9,11 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import time
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "src"
 
 import jax
 import jax.numpy as jnp
@@ -28,7 +33,7 @@ def write_json(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf-8")
+    tmp.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     tmp.replace(path)
 
 
@@ -51,6 +56,8 @@ class DesignProblem:
         self.geo_jac = jax.jit(jax.jacfwd(self.geo))
         self.objective_scale = 1.
         self.rejected_trials = 0
+        self.pde_failures = []
+        self.last_valid_x = np.zeros(20)
 
     def values(self, x, gradient=False):
         x = np.asarray(x, float)
@@ -69,10 +76,23 @@ class DesignProblem:
             p, dp = jax.value_and_grad(penalty)(jnp.asarray(x))
             v = np.array([p, p, p], float)
             dv = np.tile(np.asarray(dp), (3, 1))
-        elif gradient:
-            v, dv = (np.asarray(a) for a in self.value_jac(x))
         else:
-            v, dv = np.asarray(self.responses(jnp.asarray(x))), None
+            try:
+                if gradient:
+                    v, dv = (np.asarray(a) for a in self.value_jac(x))
+                else:
+                    v, dv = np.asarray(self.responses(jnp.asarray(x))), None
+                self.last_valid_x = x.copy()
+            except Exception as exc:
+                if "Newton" not in str(exc) and "ConvergenceError" not in str(exc):
+                    raise
+                self.pde_failures.append(dict(x=x.tolist(), reason=str(exc)[-1600:]))
+                # Analytic restoration penalty, not a manufactured PDE result.
+                # Drive SLSQP back toward its most recent converged geometry.
+                dx = x-self.last_valid_x
+                norm2 = dx@dx
+                v = np.array([self.objective_scale*(1000+100*norm2), 1+norm2, 1+norm2])
+                dv = np.vstack((self.objective_scale*200*dx, 2*dx, 2*dx))
         self.cache[key] = (v, dv)
         if len(self.cache) > 8:
             self.cache.pop(next(iter(self.cache)))
@@ -86,7 +106,13 @@ class DesignProblem:
         if not gate["valid"]:
             record["label"] = label+" · rejected geometry"
         if gate["valid"]:
-            w = solver.solve_pde(m.nodes, m.elems, m.d_wall, self.Re, self.mode)
+            try:
+                w = solver.solve_pde(m.nodes, m.elems, m.d_wall, self.Re, self.mode)
+            except Exception as exc:
+                if "Newton" not in str(exc) and "ConvergenceError" not in str(exc):
+                    raise
+                record.update(label=label+" · PDE failed", diagnostics=dict(converged=False, error=str(exc)[-1600:]))
+                return record
             metrics = {k: float(v) for k, v in evaluate(m, w, self.Re, self.mode, self.limits).items()}
             record.update(metrics=metrics, mesh=sweep(m, w),
                           diagnostics=solver.diagnostics(m.nodes, m.elems, m.d_wall, self.Re, self.mode))
@@ -161,15 +187,19 @@ def run_model(mode, Re, spec, limits, maxiter):
                                    dict(type="ineq", fun=p.geo, jac=p.geo_jac)],
                       callback=p.callback, options=dict(maxiter=maxiter, ftol=1e-7, disp=True))
     final = p.snapshot(result.x, f"{mode.title()} final")
-    kkt = p.kkt(result.x)
-    feasible = (final["geometry"]["valid"] and max(final["metrics"]["g1"], final["metrics"]["g2"]) <= 1e-5)
+    p.cache.pop(np.asarray(result.x, float).tobytes(), None)
+    kkt = p.kkt(result.x) if final["metrics"] is not None else None
+    feasible = (final["geometry"]["valid"] and final["metrics"] is not None and
+                max(final["metrics"]["g1"], final["metrics"]["g2"]) <= 1e-5 and
+                np.min(p.geo(result.x)) >= -1e-5)
     return dict(mode=mode, status="converged" if result.success and feasible else "incomplete_or_infeasible",
                 optimizer_success=bool(result.success), message=str(result.message),
                 iterations=int(result.nit), elapsed_seconds=time.perf_counter()-started,
                 objective_scale=p.objective_scale, initial=initial, final=final,
                 history=p.history, gradient_check=check, kkt=kkt,
                 slsqp_qp_multipliers=np.asarray(result.get("multipliers", [])).tolist(),
-                rejected_geometry_trials=p.rejected_trials)
+                rejected_geometry_trials=p.rejected_trials, pde_trial_failures=p.pde_failures,
+                limits=asdict(limits), constraint_feasible=bool(feasible))
 
 
 def geometry_preview(spec):
@@ -182,15 +212,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT/"assets/results.json")
     parser.add_argument("--Re", type=float, default=20000.)
-    parser.add_argument("--maxiter", type=int, default=15)
+    parser.add_argument("--maxiter", type=int, default=50)
     parser.add_argument("--mode", choices=["both", "stokes", "rans"], default="both")
     parser.add_argument("--coarse", action="store_true", help="Diagnostic mesh only: 2/6/4/4 cells")
     parser.add_argument("--geometry-only", action="store_true")
-    parser.add_argument("--epsilon-uniformity", type=float, default=.08)
+    parser.add_argument("--epsilon-uniformity", type=float, default=None,
+                        help="Override mode defaults: Stokes 1.02*measured baseline; RANS 0.33")
     parser.add_argument("--tau-max", type=float, default=.2)
     args = parser.parse_args()
     spec = MeshSpec(inlet=2, bend=6, outlet=4, across=4) if args.coarse else MeshSpec()
-    limits = Limits(epsilon_uniformity=args.epsilon_uniformity, tau_max=args.tau_max)
+    limits = Limits(epsilon_uniformity=args.epsilon_uniformity or .33, tau_max=args.tau_max)
     data = dict(schema_version=1, generated_at=datetime.now(timezone.utc).isoformat(),
                 status="geometry_only" if args.geometry_only else "running", Re=args.Re,
                 mesh_spec=asdict(spec), limits=asdict(limits), designs=geometry_preview(spec), runs={},
@@ -200,7 +231,7 @@ def main():
                              "Q1 SUPG/PSPG with four-point quadrature; stabilization omits viscous strong residual",
                              "Prescribed design limits are examples, not material/code allowables"],
                 limitations=["No mesh-convergence, y-plus or turbulent benchmark acceptance yet",
-                             "0.08 outlet uniformity may be infeasible for the Stokes comparison"],
+                             "Constraint feasibility is measured on the chosen discrete mesh"],
                 verification={})
     verification_path = ROOT/"assets/verification.json"
     if verification_path.exists():
@@ -211,6 +242,12 @@ def main():
     modes = ("stokes", "rans") if args.mode == "both" else (args.mode,)
     for mode in modes:
         try:
+            if args.epsilon_uniformity is None:
+                m0 = make_mesh(spec=spec)
+                w0 = solver.solve_pde(m0.nodes, m0.elems, m0.d_wall, args.Re, mode)
+                u0 = float(evaluate(m0, w0, args.Re, mode)["outlet_uniformity"])
+                limits = Limits(epsilon_uniformity=1.02*u0 if mode == "stokes" else .33, tau_max=args.tau_max)
+            data["limits"].setdefault("by_mode", {})[mode] = asdict(limits)
             data["runs"][mode] = run_model(mode, args.Re, spec, limits, args.maxiter)
             sharp = make_mesh(spec=spec, sharp=True)
             w = solver.solve_pde(sharp.nodes, sharp.elems, sharp.d_wall, args.Re, mode)

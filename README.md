@@ -1,96 +1,90 @@
-# Turbulent Manifold — L-bend shape optimization
+# Turbulent Manifold — L-bend design study
 
-A project-owned, differentiable 2D channel solver and 20-variable shape
-optimization study, with a circular 3D comparison viewer for GitHub Pages.
+[Interactive report and viewer](https://evl-jack.github.io/Turbulant-Manifold/) · [Engineering report](REPORT.md) · [Rubric self-audit](AUDIT.md)
 
-**[Open the report and interactive viewer](https://evl-jack.github.io/Turbulant-Manifold/)** ·
-**[Engineering report](REPORT.md)** ·
-**[Saved numerical evidence](project4-lbend/assets/results.json)**
+[Executed Sol jobs and provenance](SOL_RUN.md). The local final audit also
+checks field-array lengths, mesh indices, finite values and timing ratios;
+the Pages build rejects inconsistent evidence and stale report tables.
 
-## Current result
+This repository contains an own float64 Python/JAX/SciPy Q1 SUPG/PSPG solver,
+20 spline-wall design variables, coupled SA-neg RANS implicit adjoints, and
+SLSQP comparisons against Stokes. No external CFD solver is used.
 
-The coupled Navier–Stokes / Spalart–Allmaras solver converged on a small
-diagnostic mesh at Reynolds number 20,000. Geometry, sparse-Jacobian, and
-response-adjoint checks passed. The short Stokes and turbulent SLSQP runs
-both violate the prescribed outlet-uniformity limit. They are saved as
-**incomplete or infeasible**, not successful optima. Mesh convergence and
-turbulent physical validation remain outstanding.
+`project4-lbend/assets/results.json` is the shared numerical source for the
+report, SVG plots, browser tables, and 3D comparison. Read its saved status
+and [AUDIT.md](AUDIT.md) before interpreting the result. Converged coarse
+optimization is separate from turbulent physical validation.
 
-## Repository organization
+## Reproduce everything with one command
 
-```text
-README.md                      Start here: status, setup, publishing
-REPORT.md                      Generated engineering report with result tables
-.github/workflows/pages.yml    Builds and deploys the website on main
-project4-lbend/
-  src/                         Geometry, solver, adjoints, driver, exports
-  assets/results.json          Shared source for report tables and viewer
-  assets/verification.json     Saved discrete verification evidence
-  assets/viewer.js              Three.js comparison and iteration playback
-  assets/site.css              Responsive report styling
-  _layouts/default.html        Report layout, MathJax, pinned Three.js imports
-  index.md                     Web report source and embedded viewer
-  requirements.txt             Numerical dependencies
-  requirements-build.txt       Lightweight website dependency
-  README.md                    Detailed numerical interface and assumptions
-```
-
-The source retains the requested `project4-lbend` structure. Generated Python
-caches, virtual environments, and `_site` build output are not tracked.
-
-## Run locally
-
-Use Python 3.12 and an activated virtual environment. From the repository root:
+Use Python 3.12 in an activated virtual environment. Install once:
 
 ```bash
-python -m venv .venv
-# Windows PowerShell: .venv/Scripts/Activate.ps1
-# macOS/Linux: source .venv/bin/activate
 python -m pip install -r project4-lbend/requirements.txt -r project4-lbend/requirements-build.txt
-cd project4-lbend
-python -B -m src.verify --Re 100
-python -B -m src.optimize --coarse --Re 20000 --maxiter 5
-cd ..
-python project4-lbend/src/write_report.py --output REPORT.md
-python project4-lbend/src/build_site.py
-python -m http.server 8044 --directory project4-lbend/_site
 ```
 
-Open <http://localhost:8044>. The coarse mesh is deliberately inexpensive and
-is intended for discrete verification. Omit `--coarse` to use the larger
-default mesh; it still needs refinement studies before turbulent acceptance.
-The browser requires WebGL and access to the pinned Three.js/MathJax CDNs.
-
-To build the website from saved evidence without installing or rerunning CFD:
+Then run the complete numerical study, report, plots, website and source audit:
 
 ```bash
-python -m pip install -r project4-lbend/requirements-build.txt
-python project4-lbend/src/write_report.py --output REPORT.md --check
-python project4-lbend/src/build_site.py
+python project4-lbend/src/reproduce.py --maxiter 50
 ```
 
-## GitHub Pages
+For report/site regeneration from existing evidence without new CFD:
 
-Pages uses **GitHub Actions** as its publishing source. A push to `main`, or
-a manual run of **Deploy L-bend report**, checks the standalone report,
-builds the static site from saved JSON, and publishes it. The publishing
-workflow never runs a fresh CFD or optimization job.
+```bash
+python project4-lbend/src/reproduce.py --saved-only
+python -m http.server 8000 --bind 127.0.0.1 --directory project4-lbend/_site
+```
 
-After new numerical runs, regenerate `REPORT.md` and commit it with
-`project4-lbend/assets/results.json` and any updated verification evidence.
-The build rejects stale report tables. All viewer paths are relative so the
-site works at the repository's `/Turbulant-Manifold/` project URL.
+Open <http://127.0.0.1:8000>. WebGL and access to the pinned Three.js 0.160.0
+and MathJax 3.2.2 CDNs are required. Opening the HTML through `file://` cannot
+fetch its JSON reliably.
 
-## Model and visualization
+## Sol execution
 
-- Own float64 Python/JAX/SciPy Q1 SUPG/PSPG solver; no external CFD solver.
-- Full coupled implicit adjoints through velocity, pressure, SA state, mesh,
-  wall distance, stabilization, and boundary data.
-- Tangent-locked cubic spline walls, tanh-clustered quad mesh, geometry gates.
-- Flux-weighted kinematic total pressure loss; outlet RMS and KS shear limits.
-- Linked 3D views, Cividis color scale, iteration scrubber/playback, field
-  inspection, constraint badges, and KKT diagnostics.
+The executed numerical study uses the small 12 × 4 bend mesh to finish in
+minutes. `project4-lbend/full_study_sol.slurm` requests one CPU, 12 GB and a
+30-minute ceiling, sets numerical thread counts to one, and executes the
+same reproduction command. Check the Python environment path in that script
+for another account. An optional `build-dependencies/` directory containing
+the Markdown wheel permits an offline report build on Sol.
 
-The circular pipe is a **visualization of a 2D field**, not a 3D CFD solution.
-See the [engineering report](REPORT.md) for equations, verification results,
-assumptions, limitations, and the AI-use statement.
+```bash
+sbatch project4-lbend/full_study_sol.slurm
+```
+
+The pipeline runs exact Poiseuille refinement, an exact nonlinear Kovasznay
+benchmark, element/invariance checks, both optimizations, all-variable FD
+checks, and actual forty-solve timing comparisons. Compilation is warmed
+before timing and solution caches are cleared. Each phase writes evidence;
+iteration progress files are checkpoints, not separate report sources.
+
+Stokes uses a cap of 1.02 times its measured initial uniformity. RANS uses
+0.33. These requirements are different, so cross-evaluations report each
+final geometry under both physics models. The shear cap is an exploratory
+0.2 in kinematic units. No convergence or active multiplier is assumed.
+
+## Files
+
+- `REPORT.md`: generated engineering report, tables and static gradient plot.
+- `AUDIT.md`: generated checklist mapped to the official rubric; not a grade.
+- `project4-lbend/index.md`, `_layouts/`, `_config.yml`: report/site sources.
+- `project4-lbend/assets/`: shared JSON, generated SVG and interactive viewer.
+- `project4-lbend/src/geometry.py`: spline walls, TFI, distance and geometry gates.
+- `project4-lbend/src/solver.py`: sparse Newton and coupled implicit adjoint.
+- `project4-lbend/src/functionals.py`: objective and two PDE constraints.
+- `project4-lbend/src/full_study.py`: complete measured numerical pipeline.
+- `project4-lbend/src/nonlinear_benchmark.py`: exact nonlinear flow test.
+- `project4-lbend/src/reproduce.py`: one-command orchestration.
+- `project4-lbend/src/audit.py`: evidence checks; browser evidence is recorded separately.
+- `.github/workflows/pages.yml`: builds saved evidence and deploys Pages on `main`.
+
+After numerical changes, regenerate `REPORT.md`, `assets/taylor.svg` and the
+shared JSON before committing. The Pages workflow rejects stale report tables.
+Generated virtual environments, Python caches, progress checkpoints and `_site`
+are ignored. The circular pipe is a visualization of 2D fields, not 3D CFD.
+
+The analytical Kovasznay case checks nonlinear inertia in the laminar SA=0
+limit. It does not validate a nonzero-SA turbulent closure. Bend mesh
+convergence, wall-resolution acceptance, model validation, global optimality,
+and human review of the expected benchmark values remain limitations.

@@ -124,13 +124,13 @@ def _boundary_data(nodes, elems):
 
 
 @lru_cache(maxsize=16)
-def _operators(n, elem_bytes, inlet_key, outlet_key, wall_key):
+def _operators(n, elem_bytes, inlet_key, outlet_key, wall_key, poiseuille_ports=False):
     e = jnp.asarray(np.frombuffer(elem_bytes, dtype=np.int32).reshape(-1, 4))
     inlet, outlet, walls = map(jnp.asarray, (inlet_key, outlet_key, wall_key))
     interior = np.setdiff1d(np.arange(n), np.r_[inlet_key, outlet_key, wall_key])
     if not len(interior):
         raise ValueError("Mesh must contain interior pressure nodes")
-    conservation_node = int(interior[len(interior)//2])
+    conservation_node = None if poiseuille_ports else int(interior[len(interior)//2])
     def conditions(nodes, Re):
         edge = nodes[inlet[-1]]-nodes[inlet[0]]
         D = jnp.linalg.norm(edge)
@@ -139,6 +139,10 @@ def _operators(n, elem_bytes, inlet_key, outlet_key, wall_key):
         target = jnp.zeros((n, 4), dtype=jnp.float64)
         target = target.at[inlet, :2].set(6*eta[:, None]*(1-eta[:, None])*normal)
         target = target.at[inlet, 3].set(3*D/Re)
+        if poiseuille_ports:
+            # Straight-channel benchmark: exact velocity at BOTH ports.
+            outlet_eta = (nodes[outlet]-nodes[outlet[0]])@edge/D**2
+            target = target.at[outlet, :2].set(6*outlet_eta[:, None]*(1-outlet_eta[:, None])*normal)
         target = target.at[walls, :2].set(0).at[walls, 3].set(0)
         return target, D
 
@@ -148,6 +152,12 @@ def _operators(n, elem_bytes, inlet_key, outlet_key, wall_key):
     mask[np.asarray(walls), :2] = True
     mask[np.asarray(walls), 3] = True
     mask[np.asarray(outlet), 2] = True
+    if poiseuille_ports:
+        mask[np.asarray(outlet), :2] = True
+        mask[np.asarray(outlet), 2] = False
+        # With velocity prescribed on the whole boundary, fix only one
+        # pressure gauge. A global mass row would be redundant in this case.
+        mask[int(outlet[len(outlet)//2]), 2] = True
     mask = jnp.asarray(mask)
     local = jax.vmap(_element, in_axes=(0, 0, 0, None, None, None, None))
     local_jac = jax.jit(jax.vmap(jax.jacfwd(_element, 0), in_axes=(0, 0, 0, None, None, None, None)))
@@ -158,7 +168,8 @@ def _operators(n, elem_bytes, inlet_key, outlet_key, wall_key):
         # Pressure test lift: replace one interior nodal pressure test with
         # the constant test. This retains global mass conservation despite
         # imposing p=0 on the complete outlet. SUPG/PSPG sums to zero here.
-        r = r.at[conservation_node, 2].set(jnp.sum(r[:, 2]))
+        if conservation_node is not None:
+            r = r.at[conservation_node, 2].set(jnp.sum(r[:, 2]))
         # Stokes has no turbulence equation and nu_tilde is exactly zero.
         r = r.at[:, 3].set(jnp.where(turbulence > 0, r[:, 3], w[:, 3]))
         target = target.at[:, 3].set(target[:, 3]*turbulence)
@@ -189,13 +200,14 @@ def _jacobian(w, nodes, distance, Re, conv, turb, e, ops):
     cols = np.broadcast_to(dofs[:, None, :], (len(e), 16, 16)).ravel()
     entries = np.asarray(ops[1](w, nodes, distance, Re, conv, turb)).reshape(-1)
     matrix = coo_matrix((entries, (rows, cols)), shape=(w.size, w.size)).tocsr()
-    conservation_row = np.asarray(matrix[2::4].sum(axis=0)).ravel()
-    matrix = matrix.tolil()
-    lift = 4*ops[5]+2
-    nonzero = np.flatnonzero(abs(conservation_row) > 1e-20)
-    matrix.rows[lift] = nonzero.tolist()
-    matrix.data[lift] = conservation_row[nonzero].tolist()
-    matrix = matrix.tocsr()
+    if ops[5] is not None:
+        conservation_row = np.asarray(matrix[2::4].sum(axis=0)).ravel()
+        matrix = matrix.tolil()
+        lift = 4*ops[5]+2
+        nonzero = np.flatnonzero(abs(conservation_row) > 1e-20)
+        matrix.rows[lift] = nonzero.tolist()
+        matrix.data[lift] = conservation_row[nonzero].tolist()
+        matrix = matrix.tocsr()
     mask = ops[3].copy()
     if not turb:
         mask[:, 3] = True

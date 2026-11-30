@@ -1,0 +1,180 @@
+Looking in links: build-dependencies
+Processing ./build-dependencies/markdown-3.11.4-py3-none-any.whl
+Installing collected packages: Markdown
+Successfully installed Markdown-3.11.4
+Poiseuille 12x8: computed=0.3937828489, exact=0.48, error=0.18
+Poiseuille 24x16: computed=0.4472173961, exact=0.48, error=0.0683
+Poiseuille 48x24: computed=0.4622146801, exact=0.48, error=0.0371
+Kovasznay 8x8: velocity error=0.0650614; pressure error=0.302056; orders=[1.2866207534216103, 2.0449488666747446]
+Kovasznay 16x16: velocity error=0.023183; pressure error=0.141052; orders=[1.6920763585747698, 1.808587423526888]
+Kovasznay 24x24: velocity error=0.0117958; pressure error=0.0875552; orders=[1.9967079378570882, 1.9182008903491021]
+stokes: iteration 0 metrics={'objective': 0.005482753847109873, 'g1': -0.008977359732735446, 'g2': -0.6809167560586269, 'outlet_uniformity': 0.4488679866368696, 'peak_wall_shear': 0.00043144477846956616, 'ks_wall_shear': 0.06381664878827462, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+stokes: iteration 1 metrics={'objective': 0.005385025771606089, 'g1': -0.0089858462820806, 'g2': -0.6809834381231076, 'outlet_uniformity': 0.44885950008752445, 'peak_wall_shear': 0.0003747790873275123, 'ks_wall_shear': 0.0638033123753785, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704414, 'mass_error': 6.250270974546747e-16, 'outlet_backflow': 0.0}
+stokes: iteration 2 metrics={'objective': 0.005076205870258316, 'g1': -0.008964551668357135, 'g2': -0.6812119287263336, 'outlet_uniformity': 0.4488807947012479, 'peak_wall_shear': 0.00027202969080674565, 'ks_wall_shear': 0.06375761425473328, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135703578, 'mass_error': 9.350405377921934e-14, 'outlet_backflow': 0.0}
+stokes: iteration 3 metrics={'objective': 0.0049718444797351, 'g1': -0.00891794858949968, 'g2': -0.6812526063568769, 'outlet_uniformity': 0.4489273977801054, 'peak_wall_shear': 0.0002676968206290095, 'ks_wall_shear': 0.06374947872862463, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704418, 'mass_error': 1.0000433559274795e-15, 'outlet_backflow': 0.0}
+stokes: iteration 4 metrics={'objective': 0.0049148930341517795, 'g1': -0.00888660819033904, 'g2': -0.6812730622872416, 'outlet_uniformity': 0.448958738179266, 'peak_wall_shear': 0.0002664645824276105, 'ks_wall_shear': 0.06374538754255168, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704414, 'mass_error': 6.250270974546747e-16, 'outlet_backflow': 0.0}
+stokes: iteration 5 metrics={'objective': 0.004910434490145725, 'g1': -0.008885940448787433, 'g2': -0.6812771669414576, 'outlet_uniformity': 0.4489594059208176, 'peak_wall_shear': 0.0002664997921216826, 'ks_wall_shear': 0.06374456661170849, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704412, 'mass_error': 3.750162584728048e-16, 'outlet_backflow': 0.0}
+stokes: iteration 6 metrics={'objective': 0.00489691085915133, 'g1': -0.008883679607098738, 'g2': -0.6812896735187863, 'outlet_uniformity': 0.4489616667625063, 'peak_wall_shear': 0.0002665693829792536, 'ks_wall_shear': 0.06374206529624273, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+stokes: iteration 7 metrics={'objective': 0.004887973908655351, 'g1': -0.00888208881048369, 'g2': -0.6812989150437196, 'outlet_uniformity': 0.44896325755912136, 'peak_wall_shear': 0.00026660384091131104, 'ks_wall_shear': 0.06374021699125608, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+stokes: iteration 8 metrics={'objective': 0.00488707200980426, 'g1': -0.008882027753897792, 'g2': -0.6813002635110629, 'outlet_uniformity': 0.44896331861570726, 'peak_wall_shear': 0.00026661032099763935, 'ks_wall_shear': 0.06373994729778742, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704408, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+stokes: iteration 9 metrics={'objective': 0.004886256261758405, 'g1': -0.008881994800799153, 'g2': -0.6813014684498805, 'outlet_uniformity': 0.4489633515688059, 'peak_wall_shear': 0.0002666119617099111, 'ks_wall_shear': 0.0637397063100239, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+stokes: iteration 10 metrics={'objective': 0.004883996820260221, 'g1': -0.008881928886088075, 'g2': -0.681305177930084, 'outlet_uniformity': 0.448963417483517, 'peak_wall_shear': 0.00026660482212465046, 'ks_wall_shear': 0.0637389644139832, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+stokes: iteration 11 metrics={'objective': 0.004883682315772928, 'g1': -0.008881927994105976, 'g2': -0.6813057210420841, 'outlet_uniformity': 0.4489634183754991, 'peak_wall_shear': 0.0002666045070505516, 'ks_wall_shear': 0.06373885579158317, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+stokes: iteration 12 metrics={'objective': 0.004882355010492371, 'g1': -0.008881913311548584, 'g2': -0.6813080711838964, 'outlet_uniformity': 0.44896343305805647, 'peak_wall_shear': 0.000266603059563253, 'ks_wall_shear': 0.06373838576322072, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704411, 'mass_error': 2.500108389818699e-16, 'outlet_backflow': 0.0}
+stokes: iteration 13 metrics={'objective': 0.004882029493019371, 'g1': -0.008881908370801828, 'g2': -0.6813087231487082, 'outlet_uniformity': 0.4489634379988032, 'peak_wall_shear': 0.0002666027430492333, 'ks_wall_shear': 0.06373825537025837, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704413, 'mass_error': 5.000216779637398e-16, 'outlet_backflow': 0.0}
+stokes: iteration 14 metrics={'objective': 0.004882028771041695, 'g1': -0.008881908179336984, 'g2': -0.6813087695072472, 'outlet_uniformity': 0.44896343819026807, 'peak_wall_shear': 0.0002666027948170736, 'ks_wall_shear': 0.06373824609855057, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+stokes: iteration 15 metrics={'objective': 0.004882028771041695, 'g1': -0.008881908179336984, 'g2': -0.6813087695072472, 'outlet_uniformity': 0.44896343819026807, 'peak_wall_shear': 0.0002666027948170736, 'ks_wall_shear': 0.06373824609855057, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+Optimization terminated successfully    (Exit mode 0)
+            Current function value: 0.8904336957358484
+            Iterations: 15
+            Function evaluations: 15
+            Gradient evaluations: 15
+stokes: measured FD solve 10/40
+stokes: measured FD solve 20/40
+stokes: measured FD solve 30/40
+stokes: measured FD solve 40/40
+rans: iteration 0 metrics={'objective': 0.8808145856659034, 'g1': 0.03912795485172177, 'g2': -0.6804498828603789, 'outlet_uniformity': 0.3691279548517218, 'peak_wall_shear': 0.0007399129091231125, 'ks_wall_shear': 0.06391002342792422, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704408, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 1 metrics={'objective': 1.5616559168058166, 'g1': 0.07806550668833923, 'g2': -0.6804550495028405, 'outlet_uniformity': 0.40806550668833924, 'peak_wall_shear': 0.000772051716605653, 'ks_wall_shear': 0.0639089900994319, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704406, 'mass_error': 2.500108389818699e-16, 'outlet_backflow': 0.0}
+rans: iteration 2 metrics={'objective': 0.7429378344773906, 'g1': 0.0064330391612967275, 'g2': -0.6808023431917853, 'outlet_uniformity': 0.33643303916129674, 'peak_wall_shear': 0.000644433559103665, 'ks_wall_shear': 0.06383953136164294, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+ERROR:2026-11-29 20:19:33,555:jax._src.callback:102: jax.pure_callback failed
+Traceback (most recent call last):
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 100, in pure_callback_impl
+    return tree_util.tree_map(np.asarray, callback(*args))
+                                          ^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 77, in __call__
+    return tree_util.tree_leaves(self.callback_func(*args, **kwargs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 325, in <lambda>
+    return jax.pure_callback(lambda xy, el, dw, re: _forward(xy, el, dw, re, mode),
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 298, in _forward
+    w, info = _newton(nodes, distance, re, 1., 1., e, ops, w)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 251, in _newton
+    raise ConvergenceError(f"Newton exceeded {MAX_NEWTON} steps, residual={history[-1]:.3e}")
+src.solver.ConvergenceError: Newton exceeded 65 steps, residual=3.318e-04
+ERROR:2026-11-29 20:19:53,908:jax._src.callback:102: jax.pure_callback failed
+Traceback (most recent call last):
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 100, in pure_callback_impl
+    return tree_util.tree_map(np.asarray, callback(*args))
+                                          ^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 77, in __call__
+    return tree_util.tree_leaves(self.callback_func(*args, **kwargs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 325, in <lambda>
+    return jax.pure_callback(lambda xy, el, dw, re: _forward(xy, el, dw, re, mode),
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 298, in _forward
+    w, info = _newton(nodes, distance, re, 1., 1., e, ops, w)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 251, in _newton
+    raise ConvergenceError(f"Newton exceeded {MAX_NEWTON} steps, residual={history[-1]:.3e}")
+src.solver.ConvergenceError: Newton exceeded 65 steps, residual=3.318e-04
+rans: iteration 3 metrics=None
+rans: iteration 4 metrics={'objective': 0.7792561750211509, 'g1': 0.012141814018399755, 'g2': -0.6805821993333508, 'outlet_uniformity': 0.34214181401839977, 'peak_wall_shear': 0.0011551675324493092, 'ks_wall_shear': 0.06388356013332984, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704413, 'mass_error': 5.000216779637398e-16, 'outlet_backflow': 0.0}
+ERROR:2026-11-29 20:20:06,628:jax._src.callback:102: jax.pure_callback failed
+Traceback (most recent call last):
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 100, in pure_callback_impl
+    return tree_util.tree_map(np.asarray, callback(*args))
+                                          ^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 77, in __call__
+    return tree_util.tree_leaves(self.callback_func(*args, **kwargs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 325, in <lambda>
+    return jax.pure_callback(lambda xy, el, dw, re: _forward(xy, el, dw, re, mode),
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 298, in _forward
+    w, info = _newton(nodes, distance, re, 1., 1., e, ops, w)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 251, in _newton
+    raise ConvergenceError(f"Newton exceeded {MAX_NEWTON} steps, residual={history[-1]:.3e}")
+src.solver.ConvergenceError: Newton exceeded 65 steps, residual=2.511e-02
+ERROR:2026-11-29 20:20:10,708:jax._src.callback:102: jax.pure_callback failed
+Traceback (most recent call last):
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 100, in pure_callback_impl
+    return tree_util.tree_map(np.asarray, callback(*args))
+                                          ^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 77, in __call__
+    return tree_util.tree_leaves(self.callback_func(*args, **kwargs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 325, in <lambda>
+    return jax.pure_callback(lambda xy, el, dw, re: _forward(xy, el, dw, re, mode),
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 298, in _forward
+    w, info = _newton(nodes, distance, re, 1., 1., e, ops, w)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 251, in _newton
+    raise ConvergenceError(f"Newton exceeded {MAX_NEWTON} steps, residual={history[-1]:.3e}")
+src.solver.ConvergenceError: Newton exceeded 65 steps, residual=2.511e-02
+rans: iteration 5 metrics=None
+rans: iteration 6 metrics={'objective': 0.7091599757946068, 'g1': 0.0017177712470597406, 'g2': -0.6808412795767487, 'outlet_uniformity': 0.33171777124705976, 'peak_wall_shear': 0.0007611060622346766, 'ks_wall_shear': 0.06383174408465027, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704411, 'mass_error': 2.500108389818699e-16, 'outlet_backflow': 0.0}
+rans: iteration 7 metrics={'objective': 0.660448958360807, 'g1': 0.0010281204470000693, 'g2': -0.6806800201703429, 'outlet_uniformity': 0.3310281204470001, 'peak_wall_shear': 0.0008199227034128338, 'ks_wall_shear': 0.06386399596593142, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 8 metrics={'objective': 0.6532178971744423, 'g1': 0.0005141347499511562, 'g2': -0.6806878887529599, 'outlet_uniformity': 0.33051413474995117, 'peak_wall_shear': 0.0008940933742644929, 'ks_wall_shear': 0.06386242224940801, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704412, 'mass_error': 3.750162584728048e-16, 'outlet_backflow': 0.0}
+rans: iteration 9 metrics={'objective': 0.6525337460792177, 'g1': 0.00023475517384202726, 'g2': -0.6806698943360641, 'outlet_uniformity': 0.33023475517384204, 'peak_wall_shear': 0.0008701351374362336, 'ks_wall_shear': 0.06386602113278718, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704411, 'mass_error': 2.500108389818699e-16, 'outlet_backflow': 0.0}
+rans: iteration 10 metrics={'objective': 0.6551633495900904, 'g1': 7.913985836199844e-05, 'g2': -0.680683505819355, 'outlet_uniformity': 0.330079139858362, 'peak_wall_shear': 0.0008750199599625889, 'ks_wall_shear': 0.06386329883612901, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704411, 'mass_error': 2.500108389818699e-16, 'outlet_backflow': 0.0}
+rans: iteration 11 metrics={'objective': 0.6548068907326177, 'g1': 0.00018381215328777678, 'g2': -0.6806736382515439, 'outlet_uniformity': 0.3301838121532878, 'peak_wall_shear': 0.0009148341362593753, 'ks_wall_shear': 0.06386527234969122, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+rans: iteration 12 metrics={'objective': 0.6546785260967123, 'g1': 3.962364166348875e-05, 'g2': -0.6806767909422924, 'outlet_uniformity': 0.3300396236416635, 'peak_wall_shear': 0.000874130194418375, 'ks_wall_shear': 0.06386464181154153, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+rans: iteration 13 metrics={'objective': 0.6547116790891426, 'g1': 4.247174084481831e-06, 'g2': -0.6806785682836396, 'outlet_uniformity': 0.3300042471740845, 'peak_wall_shear': 0.0008812354935322695, 'ks_wall_shear': 0.06386428634327207, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+rans: iteration 14 metrics={'objective': 0.651582414722558, 'g1': 0.00017610272164081398, 'g2': -0.6806854805223883, 'outlet_uniformity': 0.33017610272164083, 'peak_wall_shear': 0.0008970645179586571, 'ks_wall_shear': 0.06386290389552234, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704411, 'mass_error': 2.500108389818699e-16, 'outlet_backflow': 0.0}
+rans: iteration 15 metrics={'objective': 0.6515450334315072, 'g1': 2.3710834447188134e-05, 'g2': -0.6806843279160534, 'outlet_uniformity': 0.3300237108344472, 'peak_wall_shear': 0.0008944765722260841, 'ks_wall_shear': 0.06386313441678933, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 16 metrics={'objective': 0.6492292999665917, 'g1': 4.622573778989558e-05, 'g2': -0.680679856463176, 'outlet_uniformity': 0.3300462257377899, 'peak_wall_shear': 0.0008814422773001653, 'ks_wall_shear': 0.06386402870736481, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 17 metrics={'objective': 0.649668717111189, 'g1': 7.614037398906426e-07, 'g2': -0.6806825273561792, 'outlet_uniformity': 0.3300007614037399, 'peak_wall_shear': 0.0008803987308195156, 'ks_wall_shear': 0.06386349452876416, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+rans: iteration 18 metrics={'objective': 0.6494317919584878, 'g1': 7.525598841984227e-06, 'g2': -0.6806839918358372, 'outlet_uniformity': 0.330007525598842, 'peak_wall_shear': 0.0008807899457770897, 'ks_wall_shear': 0.06386320163283257, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704412, 'mass_error': 3.750162584728048e-16, 'outlet_backflow': 0.0}
+rans: iteration 19 metrics={'objective': 0.6495019475142184, 'g1': -3.8617600894852444e-08, 'g2': -0.680684515335543, 'outlet_uniformity': 0.3299999613823991, 'peak_wall_shear': 0.0008795031007234815, 'ks_wall_shear': 0.06386309693289141, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 20 metrics={'objective': 0.6493748160309855, 'g1': -6.041856146499214e-07, 'g2': -0.6806853153287783, 'outlet_uniformity': 0.32999939581438537, 'peak_wall_shear': 0.0008764506441412602, 'ks_wall_shear': 0.06386293693424434, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+rans: iteration 21 metrics={'objective': 0.6492478939094364, 'g1': -5.238758665759846e-08, 'g2': -0.6806854873184172, 'outlet_uniformity': 0.32999994761241336, 'peak_wall_shear': 0.0008755725086377897, 'ks_wall_shear': 0.06386290253631656, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704413, 'mass_error': 5.000216779637398e-16, 'outlet_backflow': 0.0}
+rans: iteration 22 metrics={'objective': 0.6486248790925558, 'g1': -3.889342319873812e-07, 'g2': -0.6806846031060771, 'outlet_uniformity': 0.32999961106576803, 'peak_wall_shear': 0.0008744151978759076, 'ks_wall_shear': 0.06386307937878458, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 23 metrics={'objective': 0.6484811965305469, 'g1': -3.717445210549286e-07, 'g2': -0.680683392583292, 'outlet_uniformity': 0.32999962825547896, 'peak_wall_shear': 0.0008768154204843773, 'ks_wall_shear': 0.0638633214833416, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704411, 'mass_error': 2.500108389818699e-16, 'outlet_backflow': 0.0}
+rans: iteration 24 metrics={'objective': 0.6483394476062837, 'g1': -1.0599136319733304e-06, 'g2': -0.680681075291437, 'outlet_uniformity': 0.32999894008636804, 'peak_wall_shear': 0.0008825063550391648, 'ks_wall_shear': 0.0638637849417126, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704408, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 25 metrics={'objective': 0.6482841818257175, 'g1': 7.688687303497588e-08, 'g2': -0.6806808251080336, 'outlet_uniformity': 0.33000007688687305, 'peak_wall_shear': 0.0008832525357826344, 'ks_wall_shear': 0.06386383497839326, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+rans: iteration 26 metrics={'objective': 0.6481188877137947, 'g1': 3.6800754527055446e-07, 'g2': -0.6806805391307786, 'outlet_uniformity': 0.3300003680075453, 'peak_wall_shear': 0.0008842880309676062, 'ks_wall_shear': 0.06386389217384428, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704408, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 27 metrics={'objective': 0.6479871989962012, 'g1': 3.466128276619074e-07, 'g2': -0.6806811734688973, 'outlet_uniformity': 0.3300003466128277, 'peak_wall_shear': 0.0008830987361332301, 'ks_wall_shear': 0.06386376530622055, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 28 metrics={'objective': 0.6479615314782361, 'g1': 2.9682357416405125e-07, 'g2': -0.680681037030867, 'outlet_uniformity': 0.3300002968235742, 'peak_wall_shear': 0.0008821190618925448, 'ks_wall_shear': 0.0638637925938266, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 29 metrics={'objective': 0.647944179046007, 'g1': 1.7450689804299202e-07, 'g2': -0.6806807181669872, 'outlet_uniformity': 0.33000017450689806, 'peak_wall_shear': 0.0008815572217482478, 'ks_wall_shear': 0.06386385636660258, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704408, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 30 metrics={'objective': 0.6478939220731708, 'g1': 5.097859809288785e-07, 'g2': -0.6806799352692261, 'outlet_uniformity': 0.33000050978598094, 'peak_wall_shear': 0.0008810202594165367, 'ks_wall_shear': 0.06386401294615479, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704406, 'mass_error': 2.500108389818699e-16, 'outlet_backflow': 0.0}
+rans: iteration 31 metrics={'objective': 0.647825159478176, 'g1': 3.1680446471726853e-07, 'g2': -0.6806787440552061, 'outlet_uniformity': 0.33000031680446473, 'peak_wall_shear': 0.0008818079212832978, 'ks_wall_shear': 0.06386425118895878, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704409, 'mass_error': 0.0, 'outlet_backflow': 0.0}
+rans: iteration 32 metrics={'objective': 0.6477505273632853, 'g1': 9.117969973493345e-08, 'g2': -0.6806781493814456, 'outlet_uniformity': 0.33000009117969975, 'peak_wall_shear': 0.0008830271706108552, 'ks_wall_shear': 0.06386437012371088, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 33 metrics={'objective': 0.647627858916664, 'g1': 1.7206769424293888e-06, 'g2': -0.680678039287685, 'outlet_uniformity': 0.33000172067694244, 'peak_wall_shear': 0.0008858447148890337, 'ks_wall_shear': 0.063864392142463, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704408, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 34 metrics={'objective': 0.6476438017187036, 'g1': 3.111975765968111e-08, 'g2': -0.6806781536079428, 'outlet_uniformity': 0.3300000311197577, 'peak_wall_shear': 0.0008861044921033586, 'ks_wall_shear': 0.06386436927841144, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704415, 'mass_error': 7.500325169456096e-16, 'outlet_backflow': 0.0}
+rans: iteration 35 metrics={'objective': 0.6476389616503483, 'g1': 6.739294733382195e-09, 'g2': -0.6806783657474336, 'outlet_uniformity': 0.33000000673929475, 'peak_wall_shear': 0.0008857794863642036, 'ks_wall_shear': 0.0638643268505133, 'Q_in': 0.8881399135704409, 'Q_out': 0.8881399135704408, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 36 metrics={'objective': 0.6476387422326042, 'g1': -1.639455626811781e-09, 'g2': -0.6806783471162081, 'outlet_uniformity': 0.3299999983605444, 'peak_wall_shear': 0.0008856882614598434, 'ks_wall_shear': 0.06386433057675837, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+rans: iteration 37 metrics={'objective': 0.6476387422326042, 'g1': -1.639455626811781e-09, 'g2': -0.6806783471162081, 'outlet_uniformity': 0.3299999983605444, 'peak_wall_shear': 0.0008856882614598434, 'ks_wall_shear': 0.06386433057675837, 'Q_in': 0.8881399135704409, 'Q_out': 0.888139913570441, 'mass_error': 1.2500541949093494e-16, 'outlet_backflow': 0.0}
+Optimization terminated successfully    (Exit mode 0)
+            Current function value: 0.735272499454638
+            Iterations: 37
+            Function evaluations: 45
+            Gradient evaluations: 37
+rans: measured FD solve 10/40
+rans: measured FD solve 20/40
+rans: measured FD solve 30/40
+rans: measured FD solve 40/40
+ERROR:2026-11-29 20:20:55,815:jax._src.callback:102: jax.pure_callback failed
+Traceback (most recent call last):
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 100, in pure_callback_impl
+    return tree_util.tree_map(np.asarray, callback(*args))
+                                          ^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p43-accelerated/cpu-py312-jax053/lib/python3.12/site-packages/jax/_src/callback.py", line 77, in __call__
+    return tree_util.tree_leaves(self.callback_func(*args, **kwargs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 325, in <lambda>
+    return jax.pure_callback(lambda xy, el, dw, re: _forward(xy, el, dw, re, mode),
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 298, in _forward
+    w, info = _newton(nodes, distance, re, 1., 1., e, ops, w)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/src/solver.py", line 248, in _newton
+    raise ConvergenceError(f"Newton line search stalled at Re={Re:g}, residual={norm:.3e}")
+src.solver.ConvergenceError: Newton line search stalled at Re=7000, residual=2.655e-04
+Wrote /scratch/jtfoste6/p4-final-20261129-0314/REPORT.md
+Full numerical study finished: completed; 222.6 seconds
+Wrote /scratch/jtfoste6/p4-final-20261129-0314/REPORT.md
+Built /scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/_site/index.html
+PASS Structure and formulation (10 available): index.md:Structure and formulation
+PASS Analysis code and verification (20 available): src/full_study.py; REPORT.md:Verification ladder
+PASS Sensitivity analysis (20 available): index.md:Verification and sensitivities; results.json:verification.timings
+PASS Optimization (15 available): REPORT.md:Optimization termination and KKT evidence
+PASS Nonlinear component (15 available): index.md:Nonlinear component comparison
+FAIL Website and 3D comparison (10 available): index.md:viewer; assets/browser-check.json
+PASS Reproducibility (5 available): README.md; src/reproduce.py; results.json:provenance
+PASS Presentation and clarity (5 available): index.md; REPORT.md
+PASS N2 bonus (5 available): index.md:Bonus scope

@@ -2,14 +2,18 @@
 from pathlib import Path
 import re
 import shutil
+import sys
 
 
 def main():
-    import markdown
     root = Path(__file__).resolve().parents[1]
+    # Sol can install the supplied build wheel offline into this directory.
+    sys.path.insert(0, str(root.parent/".site-deps"))
+    import markdown
     source = (root/"index.md").read_text(encoding="utf-8")
     if source.startswith("---"):
         source = source.split("---", 2)[2]
+    source = source.replace("{% raw %}", "").replace("{% endraw %}", "")
     # Preserve MathJax delimiters and TeX before Markdown processes escapes.
     formulas = []
     def protect(match):
@@ -27,11 +31,15 @@ def main():
     destination = root/"_site"
     destination.mkdir(exist_ok=True)
     (destination/"index.html").write_text(html, encoding="utf-8")
-    shutil.copytree(root/"assets", destination/"assets", dirs_exist_ok=True)
-    shutil.copy2(root/"README.md", destination/"README.md")
+    shutil.copytree(root/"assets", destination/"assets", dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("progress-*.json", "results-before-full-study.json"))
+    readme = root.parent/"README.md" if (root.parent/"README.md").exists() else root/"README.md"
+    shutil.copy2(readme, destination/"README.md")
     report = root/"REPORT.md" if (root/"REPORT.md").exists() else root.parent/"REPORT.md"
     if report.exists():
         shutil.copy2(report, destination/"REPORT.md")
+    if (root.parent/"AUDIT.md").exists():
+        shutil.copy2(root.parent/"AUDIT.md", destination/"AUDIT.md")
     (destination/".nojekyll").touch()
     print(f"Built {destination / 'index.html'}")
 

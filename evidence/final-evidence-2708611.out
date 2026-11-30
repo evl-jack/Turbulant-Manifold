@@ -1,0 +1,19 @@
+stokes: measured FD solve 10/40
+stokes: measured FD solve 20/40
+stokes: measured FD solve 30/40
+stokes: measured FD solve 40/40
+rans: measured FD solve 10/40
+rans: measured FD solve 20/40
+rans: measured FD solve 30/40
+rans: measured FD solve 40/40
+Wrote /scratch/jtfoste6/p4-final-20261129-0314/REPORT.md
+Built /scratch/jtfoste6/p4-final-20261129-0314/project4-lbend/_site/index.html
+PASS Structure and formulation (10 available): index.md:Structure and formulation
+PASS Analysis code and verification (20 available): src/full_study.py; REPORT.md:Verification ladder
+PASS Sensitivity analysis (20 available): index.md:Verification and sensitivities; results.json:verification.timings
+PASS Optimization (15 available): REPORT.md:Optimization termination and KKT evidence
+PASS Nonlinear component (15 available): index.md:Nonlinear component comparison
+FAIL Website and 3D comparison (10 available): index.md:viewer; assets/browser-check.json
+PASS Reproducibility (5 available): README.md; src/reproduce.py; results.json:provenance
+PASS Presentation and clarity (5 available): index.md; REPORT.md
+PASS N2 bonus (5 available): index.md:Bonus scope

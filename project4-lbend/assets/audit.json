@@ -1,0 +1,247 @@
+{
+  "specification": "https://designinformaticslab.github.io/DesignOptimization2025/project4.html",
+  "audited_at": "2026-11-30T03:35:26.431831+00:00",
+  "checks": [
+    {
+      "group": "custom",
+      "item": "PDE objective and two PDE constraints",
+      "status": "PASS",
+      "evidence": "project4-lbend/src/functionals.py:evaluate",
+      "note": ""
+    },
+    {
+      "group": "custom",
+      "item": "Twenty design variables",
+      "status": "PASS",
+      "evidence": "project4-lbend/src/geometry.py:N_DESIGN",
+      "note": ""
+    },
+    {
+      "group": "custom",
+      "item": "N2 and linear comparison",
+      "status": "PASS",
+      "evidence": "project4-lbend/src/solver.py; project4-lbend/assets/results.json:runs",
+      "note": ""
+    },
+    {
+      "group": "custom",
+      "item": "True circular 3D display",
+      "status": "PASS",
+      "evidence": "project4-lbend/src/export_3d.py:sweep",
+      "note": ""
+    },
+    {
+      "group": "custom",
+      "item": "One-command study entry point",
+      "status": "PASS",
+      "evidence": "README.md; project4-lbend/src/reproduce.py",
+      "note": "Fresh numerical component and saved-data wrapper execution are recorded separately"
+    },
+    {
+      "group": "viewer",
+      "item": "Linked initial/final views",
+      "status": "PASS",
+      "evidence": "project4-lbend/assets/viewer.js:createView",
+      "note": ""
+    },
+    {
+      "group": "viewer",
+      "item": "True 3D geometry and mapping caveat",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:viewer; project4-lbend/src/export_3d.py",
+      "note": ""
+    },
+    {
+      "group": "viewer",
+      "item": "Sequential colors and color bar",
+      "status": "PASS",
+      "evidence": "project4-lbend/assets/viewer.js:palette; project4-lbend/index.md:legend",
+      "note": ""
+    },
+    {
+      "group": "viewer",
+      "item": "Q1 cross-section field interpolation",
+      "status": "PASS",
+      "evidence": "project4-lbend/src/export_3d.py:sweep",
+      "note": ""
+    },
+    {
+      "group": "viewer",
+      "item": "Iteration animation",
+      "status": "PASS",
+      "evidence": "project4-lbend/assets/viewer.js:play handler",
+      "note": ""
+    },
+    {
+      "group": "viewer",
+      "item": "Raycaster inspection",
+      "status": "PASS",
+      "evidence": "project4-lbend/assets/viewer.js:inspect",
+      "note": ""
+    },
+    {
+      "group": "viewer",
+      "item": "All-constraint values and badges",
+      "status": "PASS",
+      "evidence": "project4-lbend/assets/viewer.js:addMetric",
+      "note": ""
+    },
+    {
+      "group": "viewer",
+      "item": "Relative data path and pinned libraries",
+      "status": "PASS",
+      "evidence": "project4-lbend/assets/viewer.js:init; project4-lbend/_layouts/default.html",
+      "note": "No unsafe Liquid delimiters occur in the report math"
+    },
+    {
+      "group": "report",
+      "item": "Structure and formulation",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Structure and formulation",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Analysis model",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Analysis model",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Verification",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Verification",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Verification and sensitivities",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Verification and sensitivities",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Optimization and nonlinear comparison",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Optimization and nonlinear comparison",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Nonlinear component comparison",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Nonlinear component comparison",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Evidence at a glance",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Evidence at a glance",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Bonus scope",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Bonus scope",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Limitations",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Limitations",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "AI-use statement",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:AI-use statement",
+      "note": ""
+    },
+    {
+      "group": "report",
+      "item": "Summary and 3D comparison at top",
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:opening summary and viewer",
+      "note": ""
+    },
+    {
+      "group": "browser",
+      "item": "Local HTTP / WebGL / controls / phone layout",
+      "status": "PASS",
+      "evidence": "project4-lbend/assets/browser-check.json",
+      "note": "Requires observed browser results, not source inspection"
+    }
+  ],
+  "categories": [
+    {
+      "category": "Structure and formulation",
+      "points": 10,
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Structure and formulation",
+      "note": "Exploratory limits are identified; human engineering acceptance remains necessary"
+    },
+    {
+      "category": "Analysis code and verification",
+      "points": 20,
+      "status": "PASS",
+      "evidence": "project4-lbend/src/full_study.py; REPORT.md:Verification ladder",
+      "note": "Element, exact linear/nonlinear flow, refinement, balance, invariance and gradient checks; turbulent closure validation remains a limitation"
+    },
+    {
+      "category": "Sensitivity analysis",
+      "points": 20,
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Verification and sensitivities; project4-lbend/assets/results.json:verification.timings",
+      "note": "All responses and all 20 shape variables checked; no forced second-order trend"
+    },
+    {
+      "category": "Optimization",
+      "points": 15,
+      "status": "PASS",
+      "evidence": "REPORT.md:Optimization termination and KKT evidence",
+      "note": "Requires both convergence and the stated KKT tolerances; no assumption about active multipliers"
+    },
+    {
+      "category": "Nonlinear component",
+      "points": 15,
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Nonlinear component comparison",
+      "note": "Nonlinear inertia benchmark and both designs; model-specific caps are disclosed and cross-evaluations separate geometry from physics"
+    },
+    {
+      "category": "Website and 3D comparison",
+      "points": 10,
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:viewer; project4-lbend/assets/browser-check.json",
+      "note": "Source checks plus observed browser behavior"
+    },
+    {
+      "category": "Reproducibility",
+      "points": 5,
+      "status": "PASS",
+      "evidence": "README.md; project4-lbend/src/reproduce.py; project4-lbend/assets/results.json:provenance",
+      "note": "Numerical and saved-data executions documented; environment dependencies required"
+    },
+    {
+      "category": "Presentation and clarity",
+      "points": 5,
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md; REPORT.md",
+      "note": "Automated section coverage; readability still needs human review"
+    },
+    {
+      "category": "N2 bonus",
+      "points": 5,
+      "status": "PASS",
+      "evidence": "project4-lbend/index.md:Bonus scope",
+      "note": "Exact Kovasznay inertia benchmark; SA=0 there, so this does not validate a turbulent closure"
+    }
+  ],
+  "grading_note": "Checklist evidence, not an awarded grade. No Canvas submission, instructor approval, or independent human verification is assumed."
+}

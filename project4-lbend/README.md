@@ -4,26 +4,26 @@ This directory is independent of the older `l_bend` laminar project. All PDE
 assembly, Newton solves and implicit adjoints here use project-owned Python,
 JAX float64, and SciPy sparse algebra. No external CFD solver is called.
 
-From **this directory**, using the workspace environment on Windows:
+See the [repository README](../README.md) for installation, executed Sol jobs,
+and publication. From **this directory**, in an activated Python 3.12 environment:
 
-```powershell
-../.venv/Scripts/python.exe -m pip install -r requirements.txt -r requirements-build.txt
-../.venv/Scripts/python.exe -B -m src.verify --Re 100
-../.venv/Scripts/python.exe -B -m src.optimize --coarse --Re 20000 --maxiter 5
-../.venv/Scripts/python.exe -B -m src.build_site
-../.venv/Scripts/python.exe -m http.server 8044 --bind 127.0.0.1 --directory _site
+```bash
+python -m pip install -r requirements.txt -r requirements-build.txt
+python -B src/reproduce.py --maxiter 50
+python -m http.server 8044 --bind 127.0.0.1 --directory _site
 ```
 
 Open <http://127.0.0.1:8044>. The preview requires HTTP; direct `file://`
 loading prevents the JSON fetch. Three.js 0.160.0 and MathJax 3.2.2 load from
 the pinned CDN. WebGL is required for the two interactive pipes.
 
-`--coarse` uses only 12 × 4 cells, for inexpensive equation/gradient diagnostics.
+The complete reproduction command uses 12 × 4 bend cells. Separately,
+`python src/optimize.py --coarse` uses this same mesh for optimization alone.
 It does **not** resolve turbulent boundary layers. Omit it for the default
 44 × 8 mesh, which also requires refinement studies before physical acceptance.
 For an inexpensive field-free preview, use `--geometry-only` instead of a solve.
 `--mode stokes` or `--mode rans` runs one comparison. `--maxiter` limits SLSQP,
-not Newton; unconverged PDE roots are rejected. The default 0.08 outlet limit
+not Newton; unconverged PDE roots are rejected. The legacy 0.08 outlet limit
 can be infeasible, especially in the long Stokes outlet. Do not call a failed
 or infeasible run an optimum. Example limits can be changed explicitly with
 `--epsilon-uniformity` and `--tau-max`; the output records the chosen values.
@@ -85,14 +85,27 @@ contents in your configured Pages source). It has `_config.yml`,
 `_layouts/default.html`, `index.md`, and relative `assets/` paths. A repository
 using GitHub Actions can run Jekyll with `--source project4-lbend`; alternatively
 publish the `_site` static artifact from `python -m src.build_site`.
-No existing repository Pages configuration is changed by this work. These
-files are prepared locally; publication requires repository access/configuration.
+The repository already has a Pages deployment workflow. See the root README for publication and current audit instructions.
 
 ## Interpretation limits
 
 Discrete residual/gradient convergence is separate from physical validation.
-The report explicitly records the missing mesh convergence, y-plus audit,
-channel benchmark, and turbulent bend comparison. The unnormalized KS depends
+The report includes analytical Poiseuille and nonlinear Kovasznay refinement.
+It records the missing bend mesh convergence, y-plus audit, and turbulent
+bend validation. The unnormalized KS depends
 on the wall sample count. 2D RANS misses 3D bend secondary flows, and the 3D
 surface is an illustration of a planar field. Read the saved solver and
 optimizer status before interpreting any design difference.
+
+## Complete measured study
+
+Use the root README's `python project4-lbend/src/reproduce.py --maxiter 50`
+command for the complete pipeline, including the analytical linear/nonlinear
+benchmarks, both optimizations, actual 40-solve FD timing per model, report,
+SVG and site generation, and the source audit. `--saved-only` skips CFD.
+The analytical channel test uses exact velocity at both ports and one pressure
+gauge; the bend retains its existing no-slip/inlet/outlet conditions. The
+Kovasznay test checks nonlinear inertia in the laminar SA=0 limit.
+Failed Newton trial states receive an analytic restoration penalty inside
+SLSQP, but never receive manufactured physical metrics in exported histories.
+Read `AUDIT.md` and the root README for the complete evidence and limitations.

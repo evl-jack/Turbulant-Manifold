@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 900" role="img" aria-label="Measured relative gradient errors and second-order reference">
+<rect width="820" height="900" fill="white"/>
+<style>text{font:14px system-ui,sans-serif;fill:#182d38}.small{font-size:12px}</style>
+<text x="90" y="40">Pressure loss: log₁₀ relative gradient error</text>
+<line x1="90.0" x2="90.0" y1="65" y2="245" stroke="#dce5e9"/>
+<text x="80.0" y="267">-7</text>
+<line x1="415.0" x2="415.0" y1="65" y2="245" stroke="#dce5e9"/>
+<text x="405.0" y="267">-6</text>
+<line x1="740.0" x2="740.0" y1="65" y2="245" stroke="#dce5e9"/>
+<text x="730.0" y="267">-5</text>
+<text x="40" y="249.0" class="small">-10</text>
+<text x="40" y="227.125" class="small">-9</text>
+<text x="40" y="205.25" class="small">-8</text>
+<text x="40" y="183.375" class="small">-7</text>
+<text x="40" y="161.5" class="small">-6</text>
+<text x="40" y="139.625" class="small">-5</text>
+<text x="40" y="117.75" class="small">-4</text>
+<text x="40" y="95.875" class="small">-3</text>
+<text x="40" y="74.0" class="small">-2</text>
+<line x1="90.0" y1="203.768584748706" x2="740.0" y2="116.26858474870599" stroke="#687f8c" stroke-dasharray="7 5" stroke-width="2"/>
+<polyline points="740.00,176.89 415.00,150.27 90.00,165.82" fill="none" stroke="#00796e" stroke-width="2"/>
+<circle cx="740.0" cy="176.89354703413835" r="3" fill="#00796e"/>
+<circle cx="415.0" cy="150.26967292369366" r="3" fill="#00796e"/>
+<circle cx="90.0" cy="165.8161619190711" r="3" fill="#00796e"/>
+<text x="540" y="40" fill="#00796e">stokes</text>
+<polyline points="740.00,116.27 415.00,103.34 90.00,125.25" fill="none" stroke="#9b6c13" stroke-width="2"/>
+<circle cx="740.0" cy="116.26858474870599" r="3" fill="#9b6c13"/>
+<circle cx="415.0" cy="103.33762503410011" r="3" fill="#9b6c13"/>
+<circle cx="90.0" cy="125.25040527344372" r="3" fill="#9b6c13"/>
+<text x="540" y="58" fill="#9b6c13">rans</text>
+<text x="300" y="288">log₁₀ step ε</text>
+<text x="90" y="325">Outlet uniformity: log₁₀ relative gradient error</text>
+<line x1="90.0" x2="90.0" y1="350" y2="530" stroke="#dce5e9"/>
+<text x="80.0" y="552">-7</text>
+<line x1="415.0" x2="415.0" y1="350" y2="530" stroke="#dce5e9"/>
+<text x="405.0" y="552">-6</text>
+<line x1="740.0" x2="740.0" y1="350" y2="530" stroke="#dce5e9"/>
+<text x="730.0" y="552">-5</text>
+<text x="40" y="534.0" class="small">-10</text>
+<text x="40" y="512.125" class="small">-9</text>
+<text x="40" y="490.25" class="small">-8</text>
+<text x="40" y="468.375" class="small">-7</text>
+<text x="40" y="446.5" class="small">-6</text>
+<text x="40" y="424.625" class="small">-5</text>
+<text x="40" y="402.75" class="small">-4</text>
+<text x="40" y="380.875" class="small">-3</text>
+<text x="40" y="359.0" class="small">-2</text>
+<line x1="90.0" y1="497.00642176888505" x2="740.0" y2="409.50642176888505" stroke="#687f8c" stroke-dasharray="7 5" stroke-width="2"/>
+<polyline points="740.00,480.68 415.00,450.99 90.00,415.57" fill="none" stroke="#00796e" stroke-width="2"/>
+<circle cx="740.0" cy="480.6822127065142" r="3" fill="#00796e"/>
+<circle cx="415.0" cy="450.98759586549096" r="3" fill="#00796e"/>
+<circle cx="90.0" cy="415.5709149947666" r="3" fill="#00796e"/>
+<text x="540" y="325" fill="#00796e">stokes</text>
+<polyline points="740.00,409.51 415.00,396.58 90.00,418.44" fill="none" stroke="#9b6c13" stroke-width="2"/>
+<circle cx="740.0" cy="409.50642176888505" r="3" fill="#9b6c13"/>
+<circle cx="415.0" cy="396.58087545010835" r="3" fill="#9b6c13"/>
+<circle cx="90.0" cy="418.4425976014202" r="3" fill="#9b6c13"/>
+<text x="540" y="343" fill="#9b6c13">rans</text>
+<text x="300" y="573">log₁₀ step ε</text>
+<text x="90" y="610">KS wall shear: log₁₀ relative gradient error</text>
+<line x1="90.0" x2="90.0" y1="635" y2="815" stroke="#dce5e9"/>
+<text x="80.0" y="837">-7</text>
+<line x1="415.0" x2="415.0" y1="635" y2="815" stroke="#dce5e9"/>
+<text x="405.0" y="837">-6</text>
+<line x1="740.0" x2="740.0" y1="635" y2="815" stroke="#dce5e9"/>
+<text x="730.0" y="837">-5</text>
+<text x="40" y="819.0" class="small">-10</text>
+<text x="40" y="799.5555555555555" class="small">-9</text>
+<text x="40" y="780.1111111111111" class="small">-8</text>
+<text x="40" y="760.6666666666666" class="small">-7</text>
+<text x="40" y="741.2222222222222" class="small">-6</text>
+<text x="40" y="721.7777777777778" class="small">-5</text>
+<text x="40" y="702.3333333333334" class="small">-4</text>
+<text x="40" y="682.8888888888889" class="small">-3</text>
+<text x="40" y="663.4444444444445" class="small">-2</text>
+<text x="40" y="644.0" class="small">-1</text>
+<line x1="90.0" y1="762.1552295017609" x2="740.0" y2="684.3774517239832" stroke="#687f8c" stroke-dasharray="7 5" stroke-width="2"/>
+<polyline points="740.00,783.34 415.00,783.34 90.00,734.52" fill="none" stroke="#00796e" stroke-width="2"/>
+<circle cx="740.0" cy="783.3373776956615" r="3" fill="#00796e"/>
+<circle cx="415.0" cy="783.3373776956615" r="3" fill="#00796e"/>
+<circle cx="90.0" cy="734.5201843181942" r="3" fill="#00796e"/>
+<text x="540" y="610" fill="#00796e">stokes</text>
+<polyline points="740.00,684.38 415.00,672.91 90.00,690.80" fill="none" stroke="#9b6c13" stroke-width="2"/>
+<circle cx="740.0" cy="684.3774517239832" r="3" fill="#9b6c13"/>
+<circle cx="415.0" cy="672.9064083664324" r="3" fill="#9b6c13"/>
+<circle cx="90.0" cy="690.8025446460922" r="3" fill="#9b6c13"/>
+<text x="540" y="628" fill="#9b6c13">rans</text>
+<text x="300" y="858">log₁₀ step ε</text>
+<text x="40" y="885" class="small">Dashed: O(ε²), arbitrary vertical placement. Measured data may reach a numerical error floor.</text>
+</svg>
